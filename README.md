@@ -18,8 +18,8 @@
 | 组件 | 要求 |
 |------|------|
 | QNX SDP 8.0 | 安装到 `%USERPROFILE%\qnx800`（默认位置） |
-| CMake | 3.20+（VS2022 自带或独立安装，需在 PATH 中） |
-| Ninja | VS2022 自带（Preset 自动检测路径） |
+| CMake | 3.20+（VS2022 自带，通过 `.env` 中 `CMAKE_EXE` 指定路径，无需在系统 PATH） |
+| Ninja | VS2022 自带（`load-env.bat` 自动追加到 PATH） |
 | 许可证 | QNX Everywhere 非商业授权（免费：https://www.qnx.com/getqnx） |
 
 ### 构建
@@ -49,7 +49,9 @@ cmake --build --preset qnx-x86_64-debug
 ```
 .
 ├── README.md                 # 本文件（学习模板入口）
-├── AGENTS.md                 # AI 助手项目指令
+├── AGENTS.md                 # AI 助手项目指令（含 SDP 环境、工具链、Target 包清单）
+├── .env                      # 本机环境变量（gitignore，不提交）
+├── .env-demo                 # 环境变量模板（提交 git）
 ├── CMakeLists.txt            # 顶层 CMake（全局 C++20 设置 + 模块汇总）
 ├── CMakePresets.json         # 4 个 preset，自包含环境
 ├── .gitignore
@@ -66,13 +68,16 @@ cmake --build --preset qnx-x86_64-debug
 │       └── src/
 │           └── hello.cpp
 ├── scripts/
-│   ├── build.bat             # 一键批量构建 / 清理
+│   ├── build.bat             # 一键批量构建 / 清理（自动 load-env）
+│   ├── load-env.bat          # 加载 .env（无参=加载到终端；带参=加载后执行命令）
+│   ├── run-qemu-auto.ps1     # QEMU x86_64 自动化运行（构建IFS→启动→捕获输出→自动退出）
 │   └── format.bat            # clang-format 批量格式化 / 检查
+├── todo/                     # 学习路线与任务追踪
+│   └── study-00-roadmap.md   # 总路线图（应用场景、阶段路径、进阶方向、Rust、资源）
+├── qemu/                     # QEMU 运行时工作目录
 ├── .vscode/                  # VS Code 配置（QNX Toolkit 生成）
 └── docs/
-    ├── QNX8_BUILD_ENV.md     # SDP 安装、环境变量、工具链、Target 包清单
-    ├── ide_tools.md          # Momentics IDE / VS Code Toolkit / 命令行对比
-    └── research_application.md  # 学习路线、研究方向、Rust 支持调研
+    └── ide_tools.md          # Momentics IDE / VS Code Toolkit / 命令行对比
 ```
 
 ### 新增模块
@@ -107,13 +112,13 @@ VS Code 安装 C/C++ 扩展后，保存文件即自动格式化（`.vscode/setti
 
 | 文档 | 内容 | 适合阶段 |
 |------|------|---------|
-| [docs/QNX8_BUILD_ENV.md](docs/QNX8_BUILD_ENV.md) | SDP 安装、环境变量、工具链详解、Target 包清单、CMake 交叉编译配置 | 环境搭建 |
+| [AGENTS.md](AGENTS.md) | SDP 安装、环境变量、工具链详解、Target 包清单、CMake 交叉编译配置 | 环境搭建 |
 | [docs/ide_tools.md](docs/ide_tools.md) | Momentics IDE / VS Code Toolkit / 命令行三种开发方式对比与配置 | 工具选择 |
-| [docs/research_application.md](docs/research_application.md) | QNX 应用场景、7 周学习路线、进阶方向、Rust 支持调研 | 学习规划 |
+| [todo/study-00-roadmap.md](todo/study-00-roadmap.md) | QNX 应用场景、学习路线、进阶方向、Rust 支持调研、官方资源 | 学习规划 |
 
 ## 学习路线概览
 
-详细路线见 [docs/research_application.md](docs/research_application.md)。
+详细路线见 [todo/study-00-roadmap.md](todo/study-00-roadmap.md)。
 
 | 阶段 | 内容 | 关键产出 |
 |------|------|---------|

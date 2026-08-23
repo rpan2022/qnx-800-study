@@ -72,10 +72,10 @@ QNX 是车载域控制器事实标准 OS（BMW 等车企座舱/ADAS 域控大量
 ## 入门阶段详细路径
 
 ### 阶段 0：环境搭建（Windows 主机）
-- [x] Windows 主机安装 SDP 8.0（详见 `docs/QNX8_BUILD_ENV.md`）
+- [x] Windows 主机安装 SDP 8.0（详见 AGENTS.md "SDP 安装与工具链"章节）
 - [x] x86_64 交叉编译 + QEMU 运行闭环（现有 hello-world 模板）
-- [ ] aarch64le 交叉编译验证（Raspberry Pi 目标）
-- [ ] QEMU x86_64 虚拟目标自动化运行脚本
+- [x] aarch64le 交叉编译验证（Raspberry Pi 目标）
+- [x] QEMU x86_64 虚拟目标自动化运行脚本
 - [ ] （可选）Raspberry Pi 4/5 BSP 刷写与硬件验证
 
 ### 阶段 1：Hello World & 基础概念（1 周）
