@@ -50,21 +50,58 @@ cmake --build --preset qnx-x86_64-debug
 .
 ├── README.md                 # 本文件（学习模板入口）
 ├── AGENTS.md                 # AI 助手项目指令
-├── CMakeLists.txt            # CMake 配置（C++20）
+├── CMakeLists.txt            # 顶层 CMake（全局 C++20 设置 + 模块汇总）
 ├── CMakePresets.json         # 4 个 preset，自包含环境
-├── hello.cpp                 # C++20 示例源码（consteval 演示）
 ├── .gitignore
+├── .clang-format            # clang-format 配置（LLVM 基础，C++20，4 空格缩进）
+├── .clang-format-ignore     # 批量格式化排除路径
 ├── cmake/                    # 项目内工具链文件（可移植）
 │   ├── qnx800-x86_64.cmake
 │   └── qnx800-aarch64le.cmake
+├── src/                      # 功能模块（每个子目录 = 一个独立可执行文件）
+│   ├── CMakeLists.txt        # 模块汇总（add_subdirectory）
+│   └── hello/                # 模块：C++20 consteval 问候演示
+│       ├── CMakeLists.txt
+│       ├── include/          # 模块头文件（预留）
+│       └── src/
+│           └── hello.cpp
 ├── scripts/
-│   └── build.bat             # 一键批量构建 / 清理
+│   ├── build.bat             # 一键批量构建 / 清理
+│   └── format.bat            # clang-format 批量格式化 / 检查
 ├── .vscode/                  # VS Code 配置（QNX Toolkit 生成）
 └── docs/
     ├── QNX8_BUILD_ENV.md     # SDP 安装、环境变量、工具链、Target 包清单
     ├── ide_tools.md          # Momentics IDE / VS Code Toolkit / 命令行对比
     └── research_application.md  # 学习路线、研究方向、Rust 支持调研
 ```
+
+### 新增模块
+
+每个功能模块独立成一个可执行文件，放在 `src/<模块名>/` 下：
+
+```
+src/<module-name>/
+├── CMakeLists.txt            # add_executable(<module-name> src/...)
+├── include/                  # 模块头文件（可选）
+└── src/
+    └── main.cpp              # 或其他源文件
+```
+
+然后在 `src/CMakeLists.txt` 中加一行 `add_subdirectory(<module-name>)`。所有模块的可执行文件统一输出到 `build/<preset>/` 根目录。
+
+### 代码格式化
+
+项目使用 clang-format 统一 C/C++ 风格（配置见根目录 `.clang-format`：LLVM 基础、C++20、4 空格缩进、100 列宽、指针右对齐）。
+
+```cmd
+:: 批量格式化 src/ 下所有源文件
+scripts\format.bat
+
+:: 只检查不修改（CI 用，返回非零表示有文件需格式化）
+scripts\format.bat check
+```
+
+VS Code 安装 C/C++ 扩展后，保存文件即自动格式化（`.vscode/settings.json` 已启用 `formatOnSave`）。clang-format 可通过 LLVM 安装，或直接使用 VS Code 扩展内置版本。
 
 ## 文档索引
 

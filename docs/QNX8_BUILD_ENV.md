@@ -78,7 +78,7 @@ ntox86_64-gcc hello.c -o hello_x86_64
 ntoaarch64-gcc hello.c -o hello_aarch64
 
 :: C++ 编译（C++20，consteval 演示）
-ntox86_64-g++ -std=c++20 hello.cpp -o hello_cpp
+ntox86_64-g++ -std=c++20 src/hello/src/hello.cpp -o hello_cpp
 ```
 
 ## 4. Target 目录结构
@@ -180,8 +180,8 @@ int main() {
 }
 ```
 
-- `ntox86_64-g++ -std=c++20 hello.cpp -o hello` — 成功，ELF x86-64 PIE，零警告
-- `ntoaarch64-g++ -std=c++20 hello.cpp -o hello` — 成功，ELF AArch64 PIE，零警告
+- `ntox86_64-g++ -std=c++20 src/hello/src/hello.cpp -o hello` — 成功，ELF x86-64 PIE，零警告
+- `ntoaarch64-g++ -std=c++20 src/hello/src/hello.cpp -o hello` — 成功，ELF AArch64 PIE，零警告
 - CMake preset 交叉编译 — x86_64 + aarch64le 均生成 ELF64 PIE（Debug/Release 共 4 个 preset）
 
 ## 8. 待办 / 注意事项

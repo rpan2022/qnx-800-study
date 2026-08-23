@@ -80,15 +80,24 @@ QNX 装在 `%USERPROFILE%\qnx800` 以外的路径时，创建 `CMakeUserPresets.
 ```
 .
 ├── README.md                 # 学习模板入口（快速开始、文档索引、学习路线）
-├── CMakeLists.txt          # 最小 CMake 配置（C++20）
+├── CMakeLists.txt          # 顶层 CMake（全局 C++20 设置 + 模块汇总）
 ├── CMakePresets.json       # 4 个 preset（双架构 × Debug/Release），自包含环境
-├── hello.cpp               # C++20 源码
 ├── .gitignore
+├── .clang-format            # clang-format 配置（LLVM 基础，C++20，4 空格缩进）
+├── .clang-format-ignore     # 批量格式化时排除的路径
 ├── cmake/                  # 项目内工具链文件（可移植，三级路径解析）
 │   ├── qnx800-x86_64.cmake
 │   └── qnx800-aarch64le.cmake
+├── src/                    # 功能模块（每个子目录 = 一个独立可执行文件）
+│   ├── CMakeLists.txt      # 模块汇总（add_subdirectory）
+│   └── hello/              # 模块：C++20 consteval 问候演示
+│       ├── CMakeLists.txt
+│       ├── include/        # 模块头文件（预留）
+│       └── src/
+│           └── hello.cpp
 ├── scripts/
-│   └── build.bat           # 一键批量构建 / 清理
+│   ├── build.bat           # 一键批量构建 / 清理
+│   └── format.bat          # clang-format 批量格式化 / 检查
 ├── qemu/                   # QEMU 运行时工作目录（生成 IFS 镜像、复制二进制、输出日志）
 ├── skills/
 │   └── run-qemu-simulation/  # QEMU 仿真 Skill（标准文件夹结构）
@@ -101,6 +110,19 @@ QNX 装在 `%USERPROFILE%\qnx800` 以外的路径时，创建 `CMakeUserPresets.
     ├── ide_tools.md        # Momentics IDE / VS Code Toolkit / 命令行对比
     └── research_application.md  # 学习路线、研究方向、Rust 支持调研
 ```
+
+### 模块规范
+
+每个功能模块是一个独立的可执行目标，放在 `src/<模块名>/` 下，包含自己的 `CMakeLists.txt`、`src/`（源文件）和可选的 `include/`（头文件）。新增模块时在 `src/CMakeLists.txt` 中添加 `add_subdirectory(<模块名>)`。所有模块的可执行文件通过顶层 `CMAKE_RUNTIME_OUTPUT_DIRECTORY` 统一输出到 `build/<preset>/` 根目录。
+
+## 代码格式化
+
+项目使用 **clang-format** 统一 C/C++ 代码风格，配置文件为根目录 `.clang-format`（基于 LLVM，C++20，4 空格缩进，100 列宽，指针右对齐 `Type* var`）。
+
+- **VS Code**：安装 C/C++ 扩展（`ms-vscode.cpptools`），保存文件时自动格式化（`formatOnSave` 已在 `.vscode/settings.json` 启用）。
+- **命令行批量格式化**：`scripts\format.bat`（格式化 `src/` 下所有 `.cpp/.h`）。
+- **CI 检查模式**：`scripts\format.bat check`（只报告不修改，返回非零退出码表示有文件需格式化）。
+- clang-format 不在 PATH 时，脚本会提示安装 LLVM 或使用 VS Code 扩展内置版本。
 
 ## 可移植性说明
 

@@ -1,0 +1,11 @@
+# Files/paths excluded from clang-format (used by CLI: clang-format -i --style=file ...)
+# VS Code C/C++ extension formats only the active file, so this file mainly
+# governs batch formatting via scripts/format.bat or pre-commit hooks.
+
+build/
+.vscode/
+cmake/
+*.md
+*.json
+*.bat
+*.cmake

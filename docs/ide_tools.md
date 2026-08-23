@@ -160,8 +160,8 @@ cmake --build --preset qnx-x86_64-debug
 %QNX_BASE%\qnxsdp-env.bat
 
 :: 编译（原生 GCC 前端，C++20）
-ntox86_64-g++ -std=c++20 hello.cpp -o hello
-ntoaarch64-g++ -std=c++20 hello.cpp -o hello
+ntox86_64-g++ -std=c++20 src/hello/src/hello.cpp -o hello
+ntoaarch64-g++ -std=c++20 src/hello/src/hello.cpp -o hello
 
 :: 镜像构建
 mkqnximage --type=qemu --ssh-ident=%USERPROFILE%\.ssh\id_ed25519.pub
