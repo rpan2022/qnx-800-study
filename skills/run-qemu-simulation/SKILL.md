@@ -49,7 +49,7 @@ $scriptsDir = Join-Path $skillDir "scripts"
 ## Prerequisites (self-check before execution)
 
 1. QNX SDP 8.0 at `%USERPROFILE%\qnx800` (override via `QNX_BASE` env var).
-2. `qemu-system-x86_64` in PATH (`winget install --id SoftwareFreedomConservancy.QEMU`).
+2. QEMU installed. `qemu-system-x86_64` does not need to be in PATH — Step 6 auto-detects common install locations (`C:\Program Files\qemu\`, `C:\Program Files (x86)\qemu\`). Install via `winget install --id SoftwareFreedomConservancy.QEMU`.
 3. `$scriptsDir` contains `build-ifs.bat` and `qemu-x86_64.build`.
 4. Input binary exists and is a QNX x86_64 ELF.
 
@@ -71,7 +71,7 @@ $binary = if ([System.IO.Path]::IsPathRooted($binary_path)) {
 $env:QNX_BASE = "$env:USERPROFILE\qnx800"
 $env:QNX_HOST = "$env:QNX_BASE\host\win64\x86_64"
 $env:PATH = "$env:QNX_HOST\usr\bin;$env:PATH"
-$elfHeader = ntox86_64-readelf.exe -h $binary 2>&1
+$elfHeader = (& ntox86_64-readelf.exe -h $binary 2>&1) | Out-String
 if ($elfHeader -notmatch "X86-64" -or $elfHeader -notmatch "ELF64") {
     throw "Input file is not a QNX x86_64 ELF binary: $binary"
 }
@@ -113,7 +113,7 @@ Template structure (substitute `<binaryName>` and inject all `$needed` libraries
     reopen
     display_msg "[*] Running /<binaryName> ..."
     LD_LIBRARY_PATH=/usr/lib /<binaryName>
-    display_msg "[*] Program exited with code $?"
+    display_msg "[*] Program finished"
     display_msg "=== End ==="
 }
 
@@ -168,7 +168,24 @@ $outputFile = Join-Path $workDir "qemu_output.txt"
 $stderrFile = Join-Path $workDir "qemu_stderr.txt"
 $ifsImage = Join-Path $workDir "ifs-x86_64.bin"
 
-$proc = Start-Process -FilePath "qemu-system-x86_64" `
+# ---- Locate qemu-system-x86_64 (PATH -> common install dirs) ----
+$qemuPath = $null
+$cmd = Get-Command qemu-system-x86_64 -ErrorAction SilentlyContinue
+if ($cmd) { $qemuPath = $cmd.Source }
+if (-not $qemuPath) {
+    $candidates = @(
+        "C:\Program Files\qemu\qemu-system-x86_64.exe",
+        "C:\Program Files (x86)\qemu\qemu-system-x86_64.exe"
+    )
+    foreach ($c in $candidates) {
+        if (Test-Path $c) { $qemuPath = $c; break }
+    }
+}
+if (-not $qemuPath) {
+    throw "qemu-system-x86_64 not found. Install via winget install --id SoftwareFreedomConservancy.QEMU"
+}
+
+$proc = Start-Process -FilePath $qemuPath `
     -ArgumentList @(
         "-kernel", $ifsImage,
         "-m", "512", "-smp", "2", "-cpu", "max",
@@ -204,7 +221,7 @@ To preserve the original hello-world template, back up `$scriptsDir/qemu-x86_64.
 Focus on these markers in `$qemu_output`:
 
 1. **Boot success**: `startup-x86` debug lines appear, no kernel panic.
-2. **Target output**: content between `[*] Running /<binaryName> ...` and `[*] Program exited`.
+2. **Target output**: content between `[*] Running /<binaryName> ...` and `[*] Program finished`.
 3. **Errors**:
    - `ldd:FATAL: Could not load library xxx` → missing dependency, revisit Step 2.
    - `Unable to start` → wrong binary path or permissions.

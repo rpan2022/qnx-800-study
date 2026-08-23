@@ -23,19 +23,28 @@ if not exist "%IFS_IMAGE%" (
     exit /b 1
 )
 
-where qemu-system-x86_64 >nul 2>&1
+REM ---- Locate qemu-system-x86_64 (PATH -> common install dirs) ----
+set QEMU_EXE=qemu-system-x86_64
+where %QEMU_EXE% >nul 2>&1
 if errorlevel 1 (
-    echo [ERROR] qemu-system-x86_64 not found in PATH.
-    echo         winget install --id SoftwareFreedomConservancy.QEMU
-    exit /b 1
+    if exist "C:\Program Files\qemu\qemu-system-x86_64.exe" (
+        set QEMU_EXE=C:\Program Files\qemu\qemu-system-x86_64.exe
+    ) else if exist "C:\Program Files (x86)\qemu\qemu-system-x86_64.exe" (
+        set QEMU_EXE=C:\Program Files (x86)\qemu\qemu-system-x86_64.exe
+    ) else (
+        echo [ERROR] qemu-system-x86_64 not found in PATH or common install dirs.
+        echo         Install via winget install --id SoftwareFreedomConservancy.QEMU
+        exit /b 1
+    )
 )
+echo [*] QEMU: %QEMU_EXE%
 
 echo [*] Starting QEMU with QNX multiboot IFS ...
 echo [*] IFS: %IFS_IMAGE%
 echo [*] Exit: Ctrl-A, then X
 echo.
 
-qemu-system-x86_64 ^
+"%QEMU_EXE%" ^
     -kernel "%IFS_IMAGE%" ^
     -m 512 ^
     -smp 2 ^

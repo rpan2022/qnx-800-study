@@ -99,11 +99,11 @@ When capturing QEMU serial output, look for these markers:
 - `startup-x86` debug lines appear (e.g. `non UEFI or UEFI+CSM boot`) — kernel started
 - No kernel panic or fatal boot error
 - `[*] Running /<binaryName> ...` appears — startup script reached target execution
-- `[*] Program exited with code 0` — target binary ran to completion
+- `[*] Program finished` — target binary ran to completion
 
 ### Target program output
 
-Everything between `[*] Running /<binaryName> ...` and `[*] Program exited`
+Everything between `[*] Running /<binaryName> ...` and `[*] Program finished`
 is the target binary's stdout/stderr.
 
 ### Error indicators

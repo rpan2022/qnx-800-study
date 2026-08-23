@@ -1,0 +1,25 @@
+[image=20m]
+[virtual=x86_64,multiboot] .bootstrap = {
+    startup-x86 -D8250..115200 -zz
+    procnto-smp-instr
+}
+[+script] .script = {
+    display_msg "=== QEMU Simulation: hello ==="
+    /sbin/devc-ser8250 -u1 3f8,4 &
+    waitfor /dev/ser1 4
+    reopen
+    display_msg "[*] Running /hello ..."
+    LD_LIBRARY_PATH=/usr/lib /hello
+    display_msg "[*] Program finished"
+    display_msg "=== End ==="
+}
+[type=link] /dev/tty = /dev/ser1
+[type=link] /tmp = /dev/shmem
+/sbin/devc-ser8250 = devc-ser8250
+/hello = ./hello
+/usr/lib/ldqnx-64.so.2 = ldqnx-64.so.2
+/usr/lib/libc++.so.2 = libc++.so.2
+/usr/lib/libm.so.3 = libm.so.3
+/usr/lib/libgcc_s.so.1 = libgcc_s.so.1
+/usr/lib/libc.so.6 = libc.so.6
+/usr/lib/libsecpol.so.1 = libsecpol.so.1
