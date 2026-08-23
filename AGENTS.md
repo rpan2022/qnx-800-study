@@ -1,4 +1,4 @@
-﻿# AGENTS.md
+# AGENTS.md
 
 QNX SDP 8.0 C++20 hello-world 项目，用于验证跨平台 QNX 8.0 C++ 交叉编译环境。
 项目已做可移植化处理：无硬编码用户路径，CMake Presets 自包含环境（基于 `%USERPROFILE%`），VS Code 开箱即用。
@@ -111,8 +111,7 @@ QNX 装在 `%USERPROFILE%\qnx800` 以外的路径时，创建 `CMakeUserPresets.
 ├── .vscode/                # QNX Toolkit 扩展生成的配置
 └── docs/
     ├── QNX8_BUILD_ENV.md   # SDP 安装、环境变量、工具链、Target 包清单
-    ├── ide_tools.md        # Momentics IDE / VS Code Toolkit / 命令行对比
-    └── research_application.md  # 学习路线、研究方向、Rust 支持调研
+    └── ide_tools.md        # Momentics IDE / VS Code Toolkit / 命令行对比
 ```
 
 ### 模块规范
