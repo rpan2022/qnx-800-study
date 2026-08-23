@@ -1,0 +1,69 @@
+#
+# QNX SDP 8.0 x86_64 QEMU IFS Buildfile (default template)
+#
+# This is the hello-world default template. The run-qemu-simulation
+# skill overwrites this file at runtime with a generated buildfile
+# tailored to the target binary. See SKILL.md Step 4 for the
+# generation rules.
+#
+# Reference: QNX official mkqnximage qemu/snippets/definitions.type_qemu
+#   __VIRTUAL__  = x86_64,multiboot
+#   __STARTUP__  = startup-x86 -D8250..115200 -zz
+#   __BOOT_ADDR__ = 20m
+#   __DEVC_NAME__ = devc-ser8250
+#
+
+[image=20m]
+
+#
+# multiboot boot: QEMU -kernel loads multiboot kernels directly
+#
+[virtual=x86_64,multiboot] .bootstrap = {
+    startup-x86 -D8250..115200 -zz
+    procnto-smp-instr
+}
+
+#
+# Startup script
+#
+[+script] .script = {
+    display_msg "========================================"
+    display_msg "  QNX SDP 8.0 on QEMU (x86_64)"
+    display_msg "  C++20 Hello World Test"
+    display_msg "========================================"
+
+    # Serial driver with full path (initial PATH excludes /sbin)
+    /sbin/devc-ser8250 -u1 3f8,4 &
+    waitfor /dev/ser1 4
+    reopen
+
+    display_msg ""
+    display_msg "[*] Serial console ready"
+    display_msg "[*] Running /hello ..."
+    display_msg ""
+
+    # QNX 8.0 default library search path may exclude /usr/lib
+    LD_LIBRARY_PATH=/usr/lib /hello
+
+    display_msg ""
+    display_msg "[*] hello program finished"
+    display_msg "========================================"
+    display_msg "  Press Ctrl-A then X to exit QEMU."
+    display_msg "========================================"
+}
+
+[type=link] /dev/tty = /dev/ser1
+[type=link] /tmp = /dev/shmem
+
+# Serial driver (required by devc-ser8250 in startup script)
+/sbin/devc-ser8250 = devc-ser8250
+
+/hello = ./hello
+
+/usr/lib/ldqnx-64.so.2 = ldqnx-64.so.2
+/usr/lib/libc++.so.2 = libc++.so.2
+/usr/lib/libm.so.3 = libm.so.3
+/usr/lib/libgcc_s.so.1 = libgcc_s.so.1
+/usr/lib/libc.so.6 = libc.so.6
+# devc-ser8250 dependency
+/usr/lib/libsecpol.so.1 = libsecpol.so.1

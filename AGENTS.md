@@ -89,6 +89,12 @@ QNX 装在 `%USERPROFILE%\qnx800` 以外的路径时，创建 `CMakeUserPresets.
 │   └── qnx800-aarch64le.cmake
 ├── scripts/
 │   └── build.bat           # 一键批量构建 / 清理
+├── qemu/                   # QEMU 运行时工作目录（生成 IFS 镜像、复制二进制、输出日志）
+├── skills/
+│   └── run-qemu-simulation/  # QEMU 仿真 Skill（标准文件夹结构）
+│       ├── SKILL.md          # Skill 入口（frontmatter + 核心流程）
+│       ├── scripts/          # build-ifs.bat / run-qemu.bat / qemu-x86_64.build 模板
+│       └── references/       # qemu-technical-notes.md（技术参考、故障排查）
 ├── .vscode/                # QNX Toolkit 扩展生成的配置
 └── docs/
     ├── QNX8_BUILD_ENV.md   # SDP 安装、环境变量、工具链、Target 包清单
@@ -107,7 +113,7 @@ QNX 装在 `%USERPROFILE%\qnx800` 以外的路径时，创建 `CMakeUserPresets.
 
 ## 注意事项
 
-- 尚未创建 QEMU 虚拟目标（`mkqnximage --type=qemu`），二进制目前只能交叉编译验证，未在目标上运行。
+- 未使用 `mkqnximage --type=qemu` 创建官方虚拟目标；QEMU 仿真通过手动构建 multiboot IFS + `qemu-system-x86_64 -kernel` 实现，详见 `skills/run-qemu-simulation/`。
 - VS Code 中 QNX Toolkit 扩展（`qnx.qnx-vscode` v1.1.0）和 CMake Tools 扩展共存，共用同一套 CMakeLists.txt 和工具链文件。
 - `cmake` 需在系统 PATH 中（VS2022 安装时可选添加，或独立安装 CMake）。Preset 内置的 PATH 仅在 cmake 子进程内生效，不影响终端本身。
 - `CMakeUserPresets.json` 已加入 .gitignore，用于个人路径覆盖。

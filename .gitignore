@@ -44,3 +44,9 @@ desktop.ini
 
 # Logs
 *.log
+
+# QEMU (runtime working directory - scripts live in skills/run-qemu-simulation/)
+qemu/ifs-*.bin
+qemu/qnx-disk.img
+qemu/*.txt
+qemu/hello

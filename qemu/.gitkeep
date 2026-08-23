@@ -1,0 +1,3 @@
+# QEMU runtime working directory.
+# Scripts and templates live in skills/run-qemu-simulation/.
+# This directory holds generated IFS images, copied binaries, and output logs.
