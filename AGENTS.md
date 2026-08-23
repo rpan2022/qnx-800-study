@@ -1,4 +1,4 @@
-# AGENTS.md
+﻿# AGENTS.md
 
 QNX SDP 8.0 C++20 hello-world 项目，用于验证跨平台 QNX 8.0 C++ 交叉编译环境。
 项目已做可移植化处理：无硬编码用户路径，CMake Presets 自包含环境（基于 `%USERPROFILE%`），VS Code 开箱即用。
@@ -100,10 +100,14 @@ QNX 装在 `%USERPROFILE%\qnx800` 以外的路径时，创建 `CMakeUserPresets.
 │   └── format.bat          # clang-format 批量格式化 / 检查
 ├── qemu/                   # QEMU 运行时工作目录（生成 IFS 镜像、复制二进制、输出日志）
 ├── skills/
-│   └── run-qemu-simulation/  # QEMU 仿真 Skill（标准文件夹结构）
-│       ├── SKILL.md          # Skill 入口（frontmatter + 核心流程）
-│       ├── scripts/          # build-ifs.bat / run-qemu.bat / qemu-x86_64.build 模板
-│       └── references/       # qemu-technical-notes.md（技术参考、故障排查）
+│   ├── run-qemu-simulation/    # QEMU 仿真 Skill（运行 ELF、捕获串口输出）
+│   │   ├── SKILL.md
+│   │   ├── scripts/            # build-ifs.bat / run-qemu.bat / qemu-x86_64.build
+│   │   └── references/         # qemu-technical-notes.md
+│   └── add-new-module/ # 功能模块 Skill（脚手架 + 格式检查 + 构建验证）
+│       ├── SKILL.md
+│       ├── scripts/            # add-module.bat / verify-module.bat
+│       └── references/         # module-templates.md
 ├── .vscode/                # QNX Toolkit 扩展生成的配置
 └── docs/
     ├── QNX8_BUILD_ENV.md   # SDP 安装、环境变量、工具链、Target 包清单

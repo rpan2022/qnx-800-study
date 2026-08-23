@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Module aggregator.
 # Each subdirectory is a self-contained executable module with its own
 # CMakeLists.txt, sources and (optional) public headers.

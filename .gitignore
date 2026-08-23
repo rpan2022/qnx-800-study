@@ -5,8 +5,6 @@ bin/
 obj/
 
 # Compiled binaries (no extension = ELF, QNX style)
-hello
-hello_*
 *.elf
 *.o
 *.a
