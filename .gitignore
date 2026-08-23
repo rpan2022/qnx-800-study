@@ -1,0 +1,46 @@
+# Build artifacts
+build/
+out/
+bin/
+obj/
+
+# Compiled binaries (no extension = ELF, QNX style)
+hello
+hello_*
+*.elf
+*.o
+*.a
+*.so
+*.exe
+
+# CMake
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# IDE / editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/qnx_properties.json
+!.vscode/c_cpp_properties.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/preinclude.h
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

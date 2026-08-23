@@ -1,0 +1,97 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "qnx-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "environment": {
+        "QNX_BASE": "$penv{USERPROFILE}/qnx800",
+        "QNX_HOST": "$penv{USERPROFILE}/qnx800/host/win64/x86_64",
+        "QNX_TARGET": "$penv{USERPROFILE}/qnx800/target/qnx",
+        "PATH": "$penv{USERPROFILE}/qnx800/host/win64/x86_64/usr/bin;$penv{USERPROFILE}/qnx800/host/common/bin;$penv{ProgramFiles}/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{ProgramFiles}/Microsoft Visual Studio/2022/Professional/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{ProgramFiles}/Microsoft Visual Studio/2022/Enterprise/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{ProgramFiles}/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{PATH}"
+      }
+    },
+    {
+      "name": "qnx-x86_64-debug",
+      "displayName": "QNX 8.0 x86_64 Debug (QEMU)",
+      "description": "Cross-compile for QNX 8.0 x86_64, Debug",
+      "inherits": "qnx-base",
+      "binaryDir": "${sourceDir}/build/x86_64-debug",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/qnx800-x86_64.cmake",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "qnx-x86_64-release",
+      "displayName": "QNX 8.0 x86_64 Release (QEMU)",
+      "description": "Cross-compile for QNX 8.0 x86_64, Release",
+      "inherits": "qnx-base",
+      "binaryDir": "${sourceDir}/build/x86_64-release",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/qnx800-x86_64.cmake",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "qnx-aarch64le-debug",
+      "displayName": "QNX 8.0 AArch64 Debug (RPi)",
+      "description": "Cross-compile for QNX 8.0 AArch64 little-endian, Debug",
+      "inherits": "qnx-base",
+      "binaryDir": "${sourceDir}/build/aarch64le-debug",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/qnx800-aarch64le.cmake",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "qnx-aarch64le-release",
+      "displayName": "QNX 8.0 AArch64 Release (RPi)",
+      "description": "Cross-compile for QNX 8.0 AArch64 little-endian, Release",
+      "inherits": "qnx-base",
+      "binaryDir": "${sourceDir}/build/aarch64le-release",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/qnx800-aarch64le.cmake",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "qnx-build-base",
+      "hidden": true,
+      "environment": {
+        "QNX_BASE": "$penv{USERPROFILE}/qnx800",
+        "QNX_HOST": "$penv{USERPROFILE}/qnx800/host/win64/x86_64",
+        "QNX_TARGET": "$penv{USERPROFILE}/qnx800/target/qnx",
+        "PATH": "$penv{USERPROFILE}/qnx800/host/win64/x86_64/usr/bin;$penv{USERPROFILE}/qnx800/host/common/bin;$penv{ProgramFiles}/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{ProgramFiles}/Microsoft Visual Studio/2022/Professional/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{ProgramFiles}/Microsoft Visual Studio/2022/Enterprise/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{ProgramFiles}/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{PATH}"
+      }
+    },
+    {
+      "name": "qnx-x86_64-debug",
+      "configurePreset": "qnx-x86_64-debug",
+      "inherits": "qnx-build-base"
+    },
+    {
+      "name": "qnx-x86_64-release",
+      "configurePreset": "qnx-x86_64-release",
+      "inherits": "qnx-build-base"
+    },
+    {
+      "name": "qnx-aarch64le-debug",
+      "configurePreset": "qnx-aarch64le-debug",
+      "inherits": "qnx-build-base"
+    },
+    {
+      "name": "qnx-aarch64le-release",
+      "configurePreset": "qnx-aarch64le-release",
+      "inherits": "qnx-build-base"
+    }
+  ]
+}

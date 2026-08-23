@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "template": {
+    "projectId": "qnx8",
+    "artifactName": "qnx8",
+    "buildType": "CMake",
+    "language": "c",
+    "archlist": "x86_64,aarch64le",
+    "artifactType": "Executable"
+  }
+}
